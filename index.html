@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>神経衰弱バトル（Prototype）</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>神経衰弱バトル<span>（Prototype）</span></h1>
+    <nav aria-label="ゲームメニュー">
+      <button id="rules-button">ルール</button>
+      <button id="restart">リスタート</button>
+    </nav>
+  </header>
+  <main class="arena">
+    <section id="player-2" class="player red" aria-label="プレイヤー2"></section>
+    <section class="table" aria-label="神経衰弱の盤面">
+      <div class="status">
+        <p id="phase" role="status"></p>
+        <p id="remaining"></p>
+      </div>
+      <div id="board"></div>
+    </section>
+    <section id="player-1" class="player blue" aria-label="プレイヤー1"></section>
+    <section class="controls" aria-label="ターン操作">
+      <div class="actions">
+        <button id="basic" hidden>基本攻撃</button>
+        <button id="pass">ターン終了</button>
+      </div>
+    </section>
+    <section class="history" aria-labelledby="log-heading">
+      <h2 id="log-heading">行動ログ</h2>
+      <ol id="log"></ol>
+    </section>
+  </main>
+  <dialog id="rules">
+    <h2>ゲームのルール</h2>
+    <div id="rules-content"></div>
+    <form method="dialog"><button>閉じる</button></form>
+  </dialog>
+  <dialog id="result" aria-labelledby="winner">
+    <h2 id="winner"></h2>
+    <button id="rematch">再戦する</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, "Yu Gothic UI", sans-serif;
+  color: #eff3ff;
+  background: #0c1019;
+  --muted: #bbc6db;
+  --surface: #151d2b;
+  --line: #354158;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 clamp(10px, 3vw, 24px) 28px; }
+button { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+button:focus-visible { outline: 3px solid #f9da89; outline-offset: 2px; }
+button:not(.tile) {
+  min-height: 44px;
+  padding: 5px 12px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #242f44;
+}
+button:not(.tile):enabled:hover { background: #354464; }
+button:not(.tile):disabled { color: #a1aac0; background: #181f2d; }
+.masthead, .arena { width: min(100%, 570px); margin-inline: auto; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-block: 18px 14px;
+}
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.15rem, 4.2vw, 1.42rem); }
+h1 span { font-size: .75em; color: var(--muted); }
+h2 { font-size: 1rem; }
+nav, .actions { display: flex; gap: 8px; }
+.arena { display: grid; gap: 10px; }
+.player, .history {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.red { --accent: #ff8491; }
+.blue { --accent: #7bbaff; }
+.player.current { border-color: var(--accent); }
+.player h2, .turn-marker { color: var(--accent); }
+.player-top, .stats, .status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.stats, .turn-marker, .status, .hand { font-size: .875rem; }
+.stats { margin-top: 6px; font-variant-numeric: tabular-nums; }
+.hp {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-block: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #303a4b;
+  color: var(--accent);
+}
+.hp::-webkit-progress-bar { background: #303a4b; }
+.hp::-webkit-progress-value { background: var(--accent); transition: width .2s ease; }
+.hp::-moz-progress-bar { background: var(--accent); }
+.hand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.attack { --card-bg: #48242e; --card-line: #b86271; }
+.guard { --card-bg: #203955; --card-line: #5989b8; }
+.heal { --card-bg: #1c3b31; --card-line: #518f78; }
+.hand-card {
+  padding: 4px;
+  min-height: 30px;
+  text-align: center;
+  border: 1px solid var(--card-line);
+  background: var(--card-bg);
+  border-radius: 7px;
+}
+.hand-card button { display: block; width: 100%; margin-top: 4px; }
+[hidden] { display: none !important; }
+.hand-card button[hidden] { display: block !important; visibility: hidden; }
+.table {
+  border: 1px solid var(--line);
+  background: #101725;
+  border-radius: 12px;
+  padding: 10px;
+}
+.status { margin: 0 0 8px; }
+#remaining { color: var(--muted); white-space: nowrap; }
+#board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 8px);
+  width: min(100%, 454px);
+  margin-inline: auto;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.17;
+  padding: 0;
+  border: 1px solid #455575;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #273751, #1b2537);
+  color: #dde8ff;
+  font-size: clamp(1rem, 4vw, 1.7rem);
+  touch-action: manipulation;
+}
+.tile[hidden] { display: grid !important; visibility: hidden; }
+.tile:enabled:hover { background: #374d72; }
+.tile.revealed { background: var(--card-bg); border-color: var(--card-line); }
+.actions { justify-content: flex-end; }
+.history ol { margin: 7px 0 0; padding-left: 1.4em; color: var(--muted); font-size: .875rem; }
+dialog {
+  width: min(460px, calc(100% - 24px));
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+dialog::backdrop { background: rgb(6 9 16 / 80%); }
+dialog h2 { font-size: 1.25rem; margin-bottom: 12px; }
+dialog p, dialog ul { margin-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .hp::-webkit-progress-value { transition: none; }
+}
