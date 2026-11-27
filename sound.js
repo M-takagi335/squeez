@@ -32,7 +32,7 @@ function makeSound(readSettings) {
   function update() {
     if (!audio) return;
     const settings = readSettings();
-    master.gain.setTargetAtTime(settings.muted || settings.sound === 'none' ? 0 : .72*settings.volume/100,audio.currentTime,.013);
+    master.gain.setTargetAtTime(settings.muted || settings.sound === 'none' ? 0 : .90*settings.volume/100,audio.currentTime,.013);
   }
 
   function play(kind, intensity, pan = 0) {
