@@ -47,6 +47,12 @@ const MATERIALS = {
 };
 
 const SOUNDS = {
+  sampleSqueak:{name:"きゅっ（きしみ）",sample:"squeak"},
+  sampleBubble:{name:"ぷちぷち（気泡）",sample:"bubble"},
+  sampleJelly:{name:"ぷるん（ゼリー）",sample:"jelly"},
+  sampleMochi:{name:"むちっ（おもち）",sample:"mochi"},
+  sampleSlime:{name:"ねちょっ（スライム）",sample:"slime"},
+  sampleSponge:{name:"しゅくっ（スポンジ）",sample:"sponge"},
   puni:{name:"ぷにっ", duration:.19, from:174,to:91,cut:610,noise:.28, tone:.7, pulses:1},
   poyo:{name:"ぽよん", duration:.36, from:115,to:218,cut:406,noise:.1,tone:.8,pulses:2},
   pop:{name:"ぷちっ", duration:.075, from:270,to:85,cut:1500,noise:.82,tone:.26,pulses:1},
