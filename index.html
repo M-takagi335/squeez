@@ -2,48 +2,67 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>神経衰弱バトル（Prototype）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5fb">
+  <title>スクイーズ遊び</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
+  <script src="./presets.js" defer></script>
+  <script src="./surface.js" defer></script>
+  <script src="./sound.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <h1>神経衰弱バトル<span>（Prototype）</span></h1>
-    <nav aria-label="ゲームメニュー">
-      <button id="rules-button">ルール</button>
-      <button id="restart">リスタート</button>
-    </nav>
+  <header class="top">
+    <h1><span class="mark" aria-hidden="true"></span>スクイーズ遊び</h1>
+    <div class="toolbar">
+      <button id="mute" type="button" aria-pressed="false">音あり</button>
+      <button id="theme" type="button" aria-pressed="false">ダーク</button>
+      <button id="focus" type="button" aria-pressed="false">集中モード</button>
+    </div>
   </header>
-  <main class="arena">
-    <section id="player-2" class="player red" aria-label="プレイヤー2"></section>
-    <section class="table" aria-label="神経衰弱の盤面">
-      <div class="status">
-        <p id="phase" role="status"></p>
-        <p id="remaining"></p>
+  <main class="studio">
+    <section class="stage" id="stage" data-background="lilac" aria-label="スクイーズで遊ぶ">
+      <div class="stage-top"><span class="glass" id="shape-label">丸いおもち</span></div>
+      <canvas id="toy" tabindex="0" aria-label="スクイーズ。スペースキーでも押せます" aria-describedby="hint"></canvas>
+      <div class="stage-bottom"><p class="glass" id="hint">押す · なぞる · 引っぱる</p></div>
+    </section>
+    <button id="settings-toggle" class="mobile-settings" type="button" aria-expanded="false" aria-controls="settings">設定を開く</button>
+    <aside class="settings" id="settings" aria-label="スクイーズ設定">
+      <div class="panel-top"><h2>カスタマイズ</h2><button id="close-settings" class="mobile-close" type="button">閉じる</button></div>
+      <div class="tabs" role="group" aria-label="設定の表示">
+        <button type="button" data-tab="look" aria-pressed="true">見た目</button>
+        <button type="button" data-tab="feel" aria-pressed="false">触感と音</button>
+        <button type="button" data-tab="saved" aria-pressed="false">お気に入り</button>
       </div>
-      <div id="board"></div>
-    </section>
-    <section id="player-1" class="player blue" aria-label="プレイヤー1"></section>
-    <section class="controls" aria-label="ターン操作">
-      <div class="actions">
-        <button id="basic" hidden>基本攻撃</button>
-        <button id="pass">ターン終了</button>
-      </div>
-    </section>
-    <section class="history" aria-labelledby="log-heading">
-      <h2 id="log-heading">行動ログ</h2>
-      <ol id="log"></ol>
-    </section>
+      <section data-page="look" aria-label="見た目">
+        <fieldset><legend>形状</legend><div class="shapes" id="shapes"></div></fieldset>
+        <fieldset><legend>色</legend><div class="swatches" id="colors"></div></fieldset>
+        <div class="detail-row">
+          <label>表面<select id="finish"></select></label>
+          <label>背景<select id="background"></select></label>
+        </div>
+        <div id="size-control"></div>
+      </section>
+      <section data-page="feel" aria-label="触感と音" hidden>
+        <div class="detail-row">
+          <label>触り心地<select id="material"></select></label>
+          <label>効果音<select id="sound"></select></label>
+        </div>
+        <p class="material-note" id="material-note"></p>
+        <div id="ranges"></div>
+        <label class="vibrate"><input type="checkbox" id="vibration"> タップ時の振動</label>
+        <p class="material-note" id="vibration-note" hidden>このブラウザでは振動を利用できません。</p>
+      </section>
+      <section data-page="saved" aria-label="お気に入り" hidden>
+        <form id="save-form">
+          <label>お気に入りの名前<input id="favorite-name" maxlength="32" placeholder="例：桃色のもちもち"></label>
+          <button class="primary" type="submit">今の組み合わせを保存</button>
+        </form>
+        <ul id="favorites"></ul>
+        <p id="notice" aria-live="polite"></p>
+      </section>
+    </aside>
   </main>
-  <dialog id="rules">
-    <h2>ゲームのルール</h2>
-    <div id="rules-content"></div>
-    <form method="dialog"><button>閉じる</button></form>
-  </dialog>
-  <dialog id="result" aria-labelledby="winner">
-    <h2 id="winner"></h2>
-    <button id="rematch">再戦する</button>
-  </dialog>
 </body>
 </html>
